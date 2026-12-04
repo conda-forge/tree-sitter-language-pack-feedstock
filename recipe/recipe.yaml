@@ -1,7 +1,7 @@
 context:
   build_number: 0
   name: tree-sitter-language-pack
-  version: "1.28.0"
+  version: "1.29.0"
 
 package:
   name: ${{ name|lower }}
@@ -9,9 +9,9 @@ package:
 
 source:
   - url: https://github.com/xberg-io/tree-sitter-language-pack/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: c3d86efef9fa27ee19edafaeadcedda584543084d885cb4811995aa99c68ae54
+    sha256: 7192565326be8b82000f5ff5879e37be8084fdc995ad05205db1b9fcffb24738
   - url: https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v${{ version }}/parser-sources-${{ version }}.tar.zst
-    sha256: 20b748cf65d1eecef310a3d244ef91e5e1681c6dbd1363f51a5d52d2bc708ee4
+    sha256: 46d958605fc7d688e06dfa2e5023c36a0a194617fd2de5c25d0793d4a56b4345
     target_directory: _parser_sources
 
 build:
@@ -32,6 +32,12 @@ build:
     content:
       - mv _parser_sources/parsers parsers
       - cd packages/python
+      - if: unix
+        then:
+          # The `just` grammar's scanner.c has `#error "expected assertions to be enabled"`.
+          # conda-forge sets -DNDEBUG in CPPFLAGS and in the cc-rs per-target
+          # CPPFLAGS_<triple> vars, so strip it from every C/C++ flags variable.
+          - 'for v in $(compgen -e); do case "$v" in *CFLAGS*|*CPPFLAGS*|*CXXFLAGS*) val="${!v}"; export "$v=${val//-DNDEBUG/}";; esac; done'
       - cargo-bundle-licenses --format yaml --output ../../THIRDPARTY.yml
       - if: ppc64le
         then:
