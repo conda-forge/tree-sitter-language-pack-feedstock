@@ -32,6 +32,12 @@ build:
     content:
       - mv _parser_sources/parsers parsers
       - cd packages/python
+      - if: unix
+        then:
+          # The `just` grammar's scanner.c has `#error "expected assertions to be enabled"`.
+          # conda-forge sets -DNDEBUG in CPPFLAGS and in the cc-rs per-target
+          # CPPFLAGS_<triple> vars, so strip it from every C/C++ flags variable.
+          - 'for v in $(compgen -e); do case "$v" in *CFLAGS*|*CPPFLAGS*|*CXXFLAGS*) val="${!v}"; export "$v=${val//-DNDEBUG/}";; esac; done'
       - cargo-bundle-licenses --format yaml --output ../../THIRDPARTY.yml
       - if: ppc64le
         then:
