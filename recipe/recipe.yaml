@@ -1,7 +1,7 @@
 context:
   build_number: 0
   name: tree-sitter-language-pack
-  version: "2.1.0"
+  version: "2.1.1"
 
 package:
   name: ${{ name|lower }}
@@ -9,9 +9,9 @@ package:
 
 source:
   - url: https://github.com/xberg-io/tree-sitter-language-pack/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 8f988608070b8cb3ff5de14bb2a1355db9f5a9fa20f7a2ce3f643f40f8d1e119
+    sha256: f0916c3c94cde9535d1bb7c016c7baa4bd959a817306a92d7f2adb89c2bf7346
   - url: https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v${{ version }}/parser-sources-${{ version }}.tar.zst
-    sha256: 91f6201c0cc588a3f9a200e82ec5154aad505ecbee33439f3d5e96b112b9f4eb
+    sha256: 83e933a2721c15bf5636104a779c8d64b1b3c219e006a065bc27ea916db64839
     target_directory: _parser_sources
 
 build:
